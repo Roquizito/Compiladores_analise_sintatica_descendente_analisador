@@ -24,7 +24,7 @@ B' -> : C | λ
 C  -> c | λ
 ```
 
-### Conjuntos FIRST e FOLLOW (calculados algoritmicamente em `src/Grammar.php`)
+### Conjuntos FIRST e FOLLOW (calculados algoritmicamente em `src/Grammar.php`
 
 | Não-terminal | `FIRST` | `FOLLOW` |
 | :--- | :--- | :--- |
