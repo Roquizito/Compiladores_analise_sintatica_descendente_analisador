@@ -35,7 +35,7 @@ C  -> c | λ
 | `B'` | `{ :, λ }` | `{ ] }` |
 | `C` | `{ c, λ }` | `{ :, ] }` |
 
-> A classe `Grammar` calcula `FIRST`, `FOLLOW` e a tabela preditiva $M[N, T \cup \{\$\}]$ via ponto fixo e comprova formalmente a **ausência total de conflitos LL(1)** (incluindo o uso de `FOLLOW` para as produções anuláveis).
+> A classe `Grammar` calcula `FIRST`, `FOLLOW` e a tabela preditiva ($M[N, T \cup \{\$\}]$) via ponto fixo e comprova formalmente a **ausência total de conflitos LL(1)** (incluindo o uso de `FOLLOW` para as produções anuláveis).
 
 ## Garantias Técnicas e Arquitetura
 
