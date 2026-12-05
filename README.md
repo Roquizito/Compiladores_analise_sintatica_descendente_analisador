@@ -59,11 +59,11 @@ A implementação segue a separação clássica de fases de um compilador, sem d
    - Distinção clara entre **Erro Léxico** (símbolo fora de \Sigma = \{a, [, ], :, c\}) e **Erro Sintático** (token válido em posição inválida na tabela M).
 
 2. **Análise Sintática LL(1) (`RecursiveDescentParser`, `ParseTreeNode`, `ParseResult`)**
-   - Correspondência 1-para-1 entre cada não-terminal e seu procedimento recursivo guiado pela tabela preditiva $M$.
+   - Correspondência 1-para-1 entre cada não-terminal e seu procedimento recursivo guiado pela tabela preditiva M.
    - Construção da **Árvore de Derivação (CST — Concrete Syntax Tree)** com renderização hierárquica e verificação da fronteira (*yield*).
-   - Registro estruturado das produções aplicadas para reconstrução da **derivação mais à esquerda** ($S \Rightarrow_{lm}^* w$).
+   - Registro estruturado das produções aplicadas para reconstrução da **derivação mais à esquerda** (S \Rightarrow_{lm}^* w).
    - **Proteção contra estouro de pilha** (`maxDepth` configurável) e limpeza determinística de estado (`finally`) garantindo reentrância/reutilização segura.
-   - Complexidade assintótica: **$O(n)$ em tempo e $O(n)$ em espaço**.
+   - Complexidade assintótica: **O(n) em tempo e O(n) em espaço**.
 
 3. **Verificação Formal e Validação Cruzada (`Grammar`, `TableDrivenParser`)**
    - `Grammar` calcula `FIRST`, `FOLLOW`, constrói M[A, a] e detecta conflitos LL(1) (inclusive rejeitando gramáticas não-LL(1) como G_0).
@@ -94,7 +94,7 @@ Compiladores_analise_sintatica_descendente_analisador/
 │   ├── SyntaxErrorException.php    # Exceção sintática com posição, contexto e esperados
 │   ├── TableDrivenParser.php       # Analisador LL(1) iterativo por pilha (validação cruzada)
 │   ├── Token.php                   # Token imutável com posição 1-based preservada
-│   └── TokenType.php               # Enum dos terminais + EOF distinto de '$' literal
+│   └── TokenType.php               # Enum dos terminais + EOF distinto de 'vazio' literal
 └── tests/
     └── test_parser.php             # 5 suítes (227 asserções) + prova exaustiva de 97.656 cadeias
 ```
