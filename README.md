@@ -62,6 +62,7 @@ A implementação segue a separação clássica de fases de um compilador, sem d
 
 ```text
 analisador_ll1_php/
+├── index.php                       # Interface web HTML simples para teste no navegador
 ├── main.php                        # CLI (--tree, --derivation, --table, --strict-ws)
 ├── README.md
 ├── src/
@@ -85,6 +86,16 @@ analisador_ll1_php/
 ## Como Executar
 
 Requisito: **PHP 8.1+**.
+
+### Interface Web (HTML simples para teste no navegador)
+
+```bash
+php -S localhost:8000
+```
+
+Acesse `http://localhost:8000` no navegador para testar cadeias interativamente (com exemplos rápidos da Questão 4, rastreamento passo a passo, derivação mais à esquerda, Árvore de Derivação e Tabela Preditiva LL(1)).
+
+### Linha de Comando (CLI)
 
 ```bash
 # 1. Executar a demonstração padrão com as duas expressões da Questão 4

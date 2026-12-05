@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+if (PHP_SAPI !== 'cli') {
+    require __DIR__ . '/index.php';
+    return;
+}
+
 require_once __DIR__ . '/src/autoload.php';
 
 use Uern\Compiladores\Parser\Grammar;
