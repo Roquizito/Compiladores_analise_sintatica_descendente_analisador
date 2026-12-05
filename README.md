@@ -2,9 +2,9 @@
 
 Implementação referente ao **Ponto Extra** do Trabalho da 2ª Unidade da disciplina **Compiladores e Paradigmas de Programação (2026.2)** — Departamento de Informática (DI / FANAT / UERN).
 
-## Gramática Original ($G_0$) vs. Gramática LL(1) ($G$)
+## Gramática Original (G_0) vs. Gramática LL(1) (G)
 
-### Gramática original ($G_0$)
+### Gramática original (G_0)
 ```text
 S -> S [ A ] | a [ A ]
 A -> B | S
@@ -12,7 +12,7 @@ B -> C : C | C
 C -> c | λ
 ```
 
-### Gramática transformada ($G$)
+### Gramática transformada (G)
 Após a **eliminação da recursão à esquerda imediata** em `S` e a **fatoração à esquerda** em `B`:
 
 ```text
@@ -28,16 +28,16 @@ C  -> c | λ
 
 | Não-terminal | `FIRST` | `FOLLOW` |
 | :--- | :--- | :--- |
-| `S` | `{ a }` | `{ ], $ }` |
-| `S'` | `{ [, λ }` | `{ ], $ }` |
+| `S` | `{ a }` | `{ ],  }` |
+| `S'` | `{ [, λ }` | `{ ],  }` |
 | `A` | `{ a, c, :, λ }` | `{ ] }` |
 | `B` | `{ c, :, λ }` | `{ ] }` |
 | `B'` | `{ :, λ }` | `{ ] }` |
 | `C` | `{ c, λ }` | `{ :, ] }` |
 
-### Tabela Preditiva LL(1) `M[N, T ∪ {$}]`
+### Tabela Preditiva LL(1) `M[N, T ∪ { vazio }]`
 
-| `M[N, T]` | `a` | `[` | `]` | `:` | `c` | `$` |
+| `M[N, T]` | `a` | `[` | `]` | `:` | `c` | `vazio` |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **`S`** | `S -> a [ A ] S'` | — | — | — | — | — |
 | **`S'`** | — | `S' -> [ A ] S'` | `S' -> λ` | — | — | `S' -> λ` |
@@ -46,7 +46,7 @@ C  -> c | λ
 | **`B'`** | — | — | `B' -> λ` | `B' -> : C` | — | — |
 | **`C`** | — | — | `C -> λ` | `C -> λ` | `C -> c` | — |
 
-> A classe `Grammar` calcula `FIRST`, `FOLLOW` e a tabela preditiva `M[N, T ∪ {$}]` via ponto fixo e comprova formalmente a **ausência total de conflitos LL(1)** (0 conflitos, incluindo o uso de `FOLLOW` para as produções anuláveis).
+> A classe `Grammar` calcula `FIRST`, `FOLLOW` e a tabela preditiva `M[N, T ∪ {vazio}]` via ponto fixo e comprova formalmente a **ausência total de conflitos LL(1)** (0 conflitos, incluindo o uso de `FOLLOW` para as produções anuláveis).
 
 ## Garantias Técnicas e Arquitetura
 
@@ -54,9 +54,9 @@ A implementação segue a separação clássica de fases de um compilador, sem d
 
 1. **Análise Léxica (`Lexer`, `Token`, `TokenType`, `LexicalErrorException`)**
    - Tokenização segura para **UTF-8** (caracteres multibyte inválidos como `ç` ou `λ` são reportados íntegros na posição exata em caracteres, sem corrupção de bytes).
-   - **Sem colisão de sentinela `$`**: `TokenType::EOF` é distinto do caractere literal `$`, impedindo que cadeias malformadas como `a[c]$` ou `a[c]$xyz` sejam aceitas por engano.
+   - **Sem colisão de sentinela `vazio`**: `TokenType::EOF` é distinto do caractere literal `vazio`, impedindo que cadeias malformadas como `a[c]` ou `a[c]xyz` sejam aceitas por engano.
    - **Preservação de posições originais**: espaços em branco podem ser ignorados por padrão (ou rejeitados via `--strict-ws` na CLI / opção de modo estrito na interface web), mantendo a coluna 1-based fiel à entrada original para diagnósticos com ponteiro visual (`^`).
-   - Distinção clara entre **Erro Léxico** (símbolo fora de $\Sigma = \{a, [, ], :, c\}$) e **Erro Sintático** (token válido em posição inválida na tabela $M$).
+   - Distinção clara entre **Erro Léxico** (símbolo fora de \Sigma = \{a, [, ], :, c\}) e **Erro Sintático** (token válido em posição inválida na tabela M).
 
 2. **Análise Sintática LL(1) (`RecursiveDescentParser`, `ParseTreeNode`, `ParseResult`)**
    - Correspondência 1-para-1 entre cada não-terminal e seu procedimento recursivo guiado pela tabela preditiva $M$.
@@ -66,7 +66,7 @@ A implementação segue a separação clássica de fases de um compilador, sem d
    - Complexidade assintótica: **$O(n)$ em tempo e $O(n)$ em espaço**.
 
 3. **Verificação Formal e Validação Cruzada (`Grammar`, `TableDrivenParser`)**
-   - `Grammar` calcula `FIRST`, `FOLLOW`, constrói $M[A, a]$ e detecta conflitos LL(1) (inclusive rejeitando gramáticas não-LL(1) como $G_0$).
+   - `Grammar` calcula `FIRST`, `FOLLOW`, constrói M[A, a] e detecta conflitos LL(1) (inclusive rejeitando gramáticas não-LL(1) como G_0).
    - `TableDrivenParser` implementa o analisador preditivo não-recursivo por pilha explícita (Algoritmo 4.19 do *Dragon Book*) para validação cruzada direta contra o `RecursiveDescentParser`.
 
 4. **Interfaces de Teste (`index.php` e `main.php`)**
